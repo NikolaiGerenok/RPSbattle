@@ -23,7 +23,7 @@ void ACombatEncounter::BeginPlay()
 
 void ACombatEncounter::ChooseGesture(ERPSGesture Gesture)
 {
-	if (Phase == ECombatPhase::Ended) return;
+	if (Phase != ECombatPhase::TurnIdle) return;
 	if (TestHero == nullptr)
 	{
 		APlayerController* PC = GetWorld()->GetFirstPlayerController();

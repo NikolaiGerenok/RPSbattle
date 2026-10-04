@@ -2,7 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "RPSTypes.h"
+#include "CombatTypes.h"
 #include "CombatPhase.h"
 #include "CombatEncounter.generated.h"
 

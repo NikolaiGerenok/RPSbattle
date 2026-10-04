@@ -2,7 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "Kismet/BlueprintFunctionLibrary.h"
-#include "RPSTypes.h"
+#include "CombatTypes.h"
 #include "RPSResolver.generated.h"
 
 UCLASS()
