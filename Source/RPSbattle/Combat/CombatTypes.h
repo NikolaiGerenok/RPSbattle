@@ -15,7 +15,7 @@ UENUM(BlueprintType)
 enum class EActionCategory : uint8
 {
     Attack,
-    Fient,
+    Feint,
     Clash
 };
 
