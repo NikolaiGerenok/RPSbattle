@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "CombatTypes.generated.h"
+class UActionDataAsset;
 
 UENUM(BlueprintType)
 enum class EOutcomeResult : uint8
@@ -92,4 +93,22 @@ struct FRPSResolveResult
     UPROPERTY(BlueprintReadOnly)
     float DamageMultiplier = 0.5f;
     
+};
+
+USTRUCT(BlueprintType)
+struct FInteractionEntry
+{
+    GENERATED_BODY()
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Interaction")
+    TObjectPtr<UActionDataAsset> ActionAID;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Interaction")
+    TObjectPtr<UActionDataAsset> ActionBID;
+
+    UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Interaction")
+	EOutcomeResult ResultA = EOutcomeResult::Draw;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Interaction")
+	EOutcomeResult ResultB = EOutcomeResult::Draw;
 };
