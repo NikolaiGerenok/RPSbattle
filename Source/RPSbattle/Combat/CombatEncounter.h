@@ -6,6 +6,8 @@
 #include "CombatPhase.h"
 #include "CombatEncounter.generated.h"
 
+DECLARE_LOG_CATEGORY_EXTERN(LogCombat, Log, All);
+
 UCLASS()
 class ACombatEncounter : public AActor 
 {
