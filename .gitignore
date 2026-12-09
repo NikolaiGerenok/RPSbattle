@@ -37,3 +37,6 @@ Desktop.ini
 # Crash dumps
 *.dmp
 *.log
+
+# Personal working notes 
+docs/
