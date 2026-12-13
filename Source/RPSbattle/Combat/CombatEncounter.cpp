@@ -86,19 +86,15 @@ void ACombatEncounter::ChooseGesture(ERPSGesture Gesture)
 		return;
 	}
 		
-	if (Result.Outcome == ERPSOutcome::Hit || Result.Outcome == ERPSOutcome::Clash)
-	{
-		DefenderCombat->ApplyDamage(AttackerCombat->BaseDamage * Result.DamageMultiplier);
-	}
-	else
-	{
-		AttackerCombat->ApplyDamage(DefenderCombat->BaseDamage * Result.DamageMultiplier);
-	}
-	if (AttackerCombat->IsDead() || DefenderCombat->IsDead()) 
-	{
-		Phase = ECombatPhase::Ended;
-	}else
-	{
-		IsHeroTurn = !IsHeroTurn;
-	}
+	const bool bDefenderTakeDamage = (Result.Outcome == ERPSOutcome::Hit || Result.Outcome == ERPSOutcome::Clash);
+	UCombatComponent* Victim = bDefenderTakeDamage ? DefenderCombat : AttackerCombat;
+	UCombatComponent* Aggressor = bDefenderTakeDamage ? AttackerCombat : DefenderCombat;
+	const float Damage = Aggressor->BaseDamage * Result.DamageMultiplier;
+	
+	Victim->ApplyDamage(Damage);
+	UE_LOG(LogCombat, Log, TEXT("%s deals %.1f damage to %s , result %s , victim current hp:%.1f turn=%s"), *GetNameSafe(Attacker), Damage, *GetNameSafe(Victim->GetOwner()), *StaticEnum<ERPSOutcome>()->GetNameStringByValue(static_cast<int64>(Result.Outcome)), Victim->CurrentHP, IsHeroTurn ? TEXT("Hero") : TEXT("Enemy"));
+	
+	if (AttackerCombat->IsDead() || DefenderCombat->IsDead()) { Phase = ECombatPhase::Ended; }
+	else { IsHeroTurn = !IsHeroTurn; }
+	
 }
