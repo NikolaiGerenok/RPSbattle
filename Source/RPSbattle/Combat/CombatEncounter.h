@@ -19,10 +19,10 @@ class ACombatEncounter : public AActor
     virtual void BeginPlay() override;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
-    AActor* TestEnemy;
+    TObjectPtr<AActor> TestEnemy;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
-    AActor* TestHero;
+    TObjectPtr<AActor> TestHero;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Combat")
     bool IsHeroTurn = true;
